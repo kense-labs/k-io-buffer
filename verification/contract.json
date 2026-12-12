@@ -3,6 +3,6 @@
   "domain": "容量 1..8，已有 0..容量 字节，追加 0..9 字节；读回并核对全部内容。",
   "mutant": [
     "    if b.cap == 0 || src.len > b.cap - b.used { return false; }",
-    "    if b.cap == 0 || src.len >= b.cap - b.used { return false; }"
+    "    if b.cap == 0 || src.len > b.cap - b.used || (b.used > 0 && src.len == b.cap - b.used) { return false; }"
   ]
 }
