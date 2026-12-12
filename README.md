@@ -1,9 +1,20 @@
 # k-io-buffer
 
-**规划中 · Planned** · K0001 · P0 · [MIT](LICENSE)
+K 语言的有界字节缓冲库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的有界字节缓冲库，属于「基础库 / 字节与流」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+定长环形缓冲。写入整段成功或不改状态，读取按 FIFO 顺序，容量不超过 4096。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/io.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import io_buffer from "kense-labs/k-io-buffer@main";
+```
+
+[实际接口](io_buffer.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为容量 1..8，已有 0..容量 字节，追加 0..9 字节；读回并核对全部内容。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
