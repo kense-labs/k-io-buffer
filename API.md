@@ -4,8 +4,15 @@
 
 ```text
 create(capacity)
-write(bytes)
-read(count)
+write(b, src)
+read(b, dst)
+peek(b, dst)
+skip(b, n)
+clear(b)
+len(b)
+available(b)
+is_empty(b)
+is_full(b)
 ```
 
 | 契约 | 含义 |

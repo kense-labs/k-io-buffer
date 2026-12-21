@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-定长环形缓冲。写入整段成功或不改状态，读取按 FIFO 顺序，容量不超过 4096。
+定长环形缓冲。写入整段成功或不改状态，读取按 FIFO 顺序，容量不超过 4096。支持 `create`、`write`、`read`、`peek`、`skip`、`clear`、`len`、`available`、`is_empty` 与 `is_full`。
 
 ## Architecture
 

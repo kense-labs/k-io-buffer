@@ -2,6 +2,12 @@
 
 All notable changes to `k-io-buffer` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `len`, `available`, `is_empty`, `is_full`, `peek`, `skip`, and `clear` to `io_buffer`.
+- Extended E2E tests and formal verification model to cover non-destructive peeking, skipping, clearing, and capacity queries.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

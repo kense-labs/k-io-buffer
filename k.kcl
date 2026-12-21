@@ -1,6 +1,6 @@
 package {
     name = "io_buffer"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0001 K 有界字节缓冲 (基础库 / 字节与流)"
