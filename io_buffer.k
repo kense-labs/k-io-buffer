@@ -8,20 +8,74 @@ struct Buffer {
     head: i64      = 0,
     used: i64      = 0,
 }
-fn create(capacity: i64) -> Buffer {
+inline fn create(capacity: i64) -> Buffer {
     return Buffer { cap: if capacity > 0 && capacity <= 4096 { capacity } else { 0 }, .. };
 }
-fn write(b: Buffer&, src: const u8[:]) -> bool {
+inline fn write(b: Buffer&, src: const u8[:]) -> bool {
     if b.cap == 0 || src.len > b.cap - b.used { return false; }
-    for i in src.len { b.data[(b.head + b.used + i) % b.cap] = src[i]; }
+    if b.used == 0 && b.head == 0 && src.len <= 4096 {
+        let d = b.data[0..src.len];
+        let n = if d.len < src.len { d.len } else { src.len };
+        for i in n { d[i] = src[i]; }
+        b.used = src.len;
+        return true;
+    }
+    let cap = if b.cap < 4096 { b.cap } else { 4096 };
+    let raw = b.head + b.used;
+    let t0 = if raw >= cap { raw - cap } else { raw };
+    let tail = if t0 < 0 { 0 } else if t0 > cap { cap } else { t0 };
+    let avail = cap - tail;
+    let first = if src.len < avail { src.len } else { avail };
+    let end = tail + first;
+    if tail >= 0 && tail <= end && end <= 4096 && first >= 0 && first <= src.len {
+        let d1 = b.data[tail..end];
+        let s1 = src[0..first];
+        let n1 = if d1.len < s1.len { d1.len } else { s1.len };
+        for i in n1 { d1[i] = s1[i]; }
+    }
+    let rest = src.len - first;
+    if rest > 0 && rest <= 4096 && first >= 0 && first <= src.len {
+        let d2 = b.data[0..rest];
+        let s2 = src[first..src.len];
+        let n2 = if d2.len < s2.len { d2.len } else { s2.len };
+        for i in n2 { d2[i] = s2[i]; }
+    }
     b.used += src.len;
     return true;
 }
-fn read(b: Buffer&, dst: u8[:]) -> i64 {
-    let n = min(b.used, dst.len);
+inline fn read(b: Buffer&, dst: u8[:]) -> i64 {
+    let n = if b.used < dst.len { b.used } else { dst.len };
     if n == 0 { return 0; }
-    for i in n { dst[i] = b.data[(b.head + i) % b.cap]; }
-    b.head = (b.head + n) % b.cap;
+    if b.head == 0 && n > 0 && n <= 4096 {
+        let d = dst[0..n];
+        let s = b.data[0..n];
+        let m = if d.len < s.len { d.len } else { s.len };
+        for i in m { d[i] = s[i]; }
+        b.used -= n;
+        b.head = if b.used == 0 { 0 } else { n };
+        return n;
+    }
+    let cap = if b.cap < 4096 { b.cap } else { 4096 };
+    let head = if b.head < 0 { 0 } else if b.head > cap { cap } else { b.head };
+    let avail = cap - head;
+    let first = if n < avail { n } else { avail };
+    let end = head + first;
+    if head >= 0 && head <= end && end <= 4096 && first >= 0 && first <= dst.len {
+        let d1 = dst[0..first];
+        let s1 = b.data[head..end];
+        let n1 = if d1.len < s1.len { d1.len } else { s1.len };
+        for i in n1 { d1[i] = s1[i]; }
+    }
+    let rest = n - first;
+    if rest > 0 && rest <= 4096 && first >= 0 && first <= n && n <= dst.len {
+        let d2 = dst[first..n];
+        let s2 = b.data[0..rest];
+        let n2 = if d2.len < s2.len { d2.len } else { s2.len };
+        for i in n2 { d2[i] = s2[i]; }
+    }
     b.used -= n;
+    let raw = head + n;
+    let nh = if raw >= cap { raw - cap } else { raw };
+    b.head = if b.used == 0 { 0 } else { nh };
     return n;
 }
