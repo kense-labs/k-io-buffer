@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `31e54d34fc9e46b339677fd37ac33b2f1b16fed9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `340fa3736b472c52d68752850a3f11d8d6fe5067`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为定长环形缓冲。写入整段成功或不改状态，读取按 FIFO 顺序，容量不超过 4096。
-- [独立判据及枚举](model.k) 生成 440 个观察值，期望为真的有 164 个，为假的有 276 个。
+- [独立判据及枚举](model.k) 生成 445 个观察值，期望为真的有 169 个，为假的有 276 个。
 - 输入边界为容量 1..8，已有 0..容量 字节，追加 0..9 字节；读回并核对全部内容。
-- 契约文件 SHA-256 为 `726d86722c6429aa490414f5a789e4c043841e8d9d2faef19af5b01812961a8f`。
+- 契约文件 SHA-256 为 `3a9b5ac6cbc7ba15bfcf1a1430626112b266a7265b30306031c4474ebdd281f1`。
 
 ## 结果
 
 ```text
-states: 879 generated, 440 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=439 Evaluate=439
+states: 889 generated, 445 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=444 Evaluate=444
 VERDICT: PASS
-states: 881 generated, 441 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=440 Evaluate=440
+states: 891 generated, 446 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=445 Evaluate=445
 VERDICT: PASS
 ```
 
